@@ -273,7 +273,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 /* Interval timer: fill the viewport below the header without scrolling */
-body.interval {
+body.interval,
+body.gaming {
   height: 100vh;
   height: 100dvh;
 }
@@ -281,6 +282,44 @@ body.interval #phasePanel {
   container-type: size;
   min-height: 13rem;
 }
+
+/* Gaming: 3D die; the front face shows the rolled value */
+.dice-stage {
+  --die-size: clamp(4rem, 16dvh, 8rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex: 1;
+  perspective: 700px;
+}
+.die {
+  position: relative;
+  width: var(--die-size);
+  height: var(--die-size);
+  transform-style: preserve-3d;
+}
+.die-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14%;
+  border: 2px solid rgb(var(--indigo-300));
+  background: linear-gradient(145deg, rgb(var(--indigo-500)), rgb(var(--indigo-600)));
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: calc(var(--die-size) * 0.42);
+  font-weight: 700;
+  backface-visibility: hidden;
+}
+.die-face[data-face="front"] { transform: translateZ(calc(var(--die-size) / 2)); }
+.die-face[data-face="back"] { transform: rotateY(180deg) translateZ(calc(var(--die-size) / 2)); }
+.die-face[data-face="right"] { transform: rotateY(90deg) translateZ(calc(var(--die-size) / 2)); }
+.die-face[data-face="left"] { transform: rotateY(-90deg) translateZ(calc(var(--die-size) / 2)); }
+.die-face[data-face="top"] { transform: rotateX(90deg) translateZ(calc(var(--die-size) / 2)); }
+.die-face[data-face="bottom"] { transform: rotateX(-90deg) translateZ(calc(var(--die-size) / 2)); }
 
 .clock {
   position: relative;
