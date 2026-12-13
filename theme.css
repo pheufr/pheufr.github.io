@@ -321,6 +321,17 @@ body.interval #phasePanel {
 .die-face[data-face="top"] { transform: rotateX(90deg) translateZ(calc(var(--die-size) / 2)); }
 .die-face[data-face="bottom"] { transform: rotateX(-90deg) translateZ(calc(var(--die-size) / 2)); }
 
+/* Gaming: expanded panel fills the screen and hides settings */
+body.gaming .collapsed,
+body.gaming [data-panel].expanded [data-settings],
+body.gaming [data-panel].expanded h2,
+body.gaming.has-expanded #appHeader { display: none; }
+body.gaming [data-panel].expanded { flex: 1; }
+body.gaming [data-panel].expanded #timeDisplay { font-size: min(22vw, 30dvh); }
+body.gaming [data-panel].expanded .dice-stage { --die-size: min(55vw, 36dvh); }
+body.gaming [data-panel].expanded button:not(.expand-btn) { padding: 0.9rem 2rem; font-size: 1.125rem; }
+body.gaming main:has(.expanded) { max-width: none; display: flex; padding-top: 0.75rem; }
+
 .clock {
   position: relative;
   width: min(16rem, 72vw);
