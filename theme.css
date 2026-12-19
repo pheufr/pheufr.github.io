@@ -285,13 +285,20 @@ body.interval #phasePanel {
 
 /* Gaming: 3D die; the front face shows the rolled value */
 .dice-stage {
-  --die-size: clamp(4rem, 16dvh, 8rem);
+  --die-base: clamp(4rem, 16dvh, 8rem);
+  --die-size: calc(var(--die-base) * var(--die-scale, 1));
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  align-content: center;
+  gap: calc(var(--die-size) * 0.25);
   min-height: 0;
   flex: 1;
+}
+.die-wrap {
   perspective: 700px;
+  cursor: pointer;
 }
 .die {
   position: relative;
@@ -344,7 +351,7 @@ body.gaming [data-panel].expanded h2,
 body.gaming.has-expanded #appHeader { display: none; }
 body.gaming [data-panel].expanded { flex: 1; }
 body.gaming [data-panel].expanded #timeDisplay { font-size: min(22vw, 30dvh); }
-body.gaming [data-panel].expanded .dice-stage { --die-size: min(55vw, 36dvh); }
+body.gaming [data-panel].expanded .dice-stage { --die-base: min(55vw, 36dvh); }
 body.gaming [data-panel].expanded button:not(.expand-btn) { padding: 0.9rem 2rem; font-size: 1.125rem; }
 body.gaming main:has(.expanded) { max-width: none; display: flex; padding-top: 0.75rem; }
 
