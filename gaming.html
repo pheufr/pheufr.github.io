@@ -8,6 +8,7 @@
   <title>Gaming</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./theme.js"></script>
+  <script src="./timer-notify.js"></script>
   <link rel="stylesheet" href="./theme.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,10 +95,21 @@
       timeDisplay.classList.toggle('text-red-400', timerId === null && remainingMs === 0);
     }
 
+    function notify(done = false) {
+      TimerNotify.show({
+        tag: 'gaming-timer',
+        title: done ? "Time's up!" : 'Gaming timer',
+        body: done ? 'Timer finished' : `${timeDisplay.textContent} remaining`,
+        endsAtWallMs: endsAt,
+        done,
+      });
+    }
+
     function stop() {
       clearInterval(timerId);
       timerId = null;
       startButton.textContent = remainingMs > 0 ? 'Resume' : 'Start';
+      TimerNotify.close('gaming-timer');
     }
 
     function reset() {
@@ -113,8 +125,12 @@
         stop();
         startButton.textContent = 'Start';
         navigator.vibrate?.([200, 100, 200]);
+        render();
+        notify(true);
+        return;
       }
       render();
+      notify();
     }
 
     startButton.addEventListener('click', () => {
@@ -128,7 +144,9 @@
       endsAt = Date.now() + remainingMs;
       timerId = setInterval(tick, 100);
       startButton.textContent = 'Pause';
+      TimerNotify.enable();
       render();
+      notify();
     });
     resetButton.addEventListener('click', reset);
     timerInput.addEventListener('input', reset);
