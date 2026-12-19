@@ -8,6 +8,7 @@
   <title>Interval Timer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./theme.js"></script>
+  <script src="./timer-notify.js"></script>
   <link rel="stylesheet" href="./theme.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,6 +261,18 @@
     }
 
     // --- Timer logic ---
+    function notify(done = false) {
+      if (phase === 'idle' || (phase === 'complete' && !done)) return;
+      const label = phaseLabel.textContent;
+      TimerNotify.show({
+        tag: 'interval-timer',
+        title: done ? 'Workout complete' : `${label} · ${formatTime(remainingMs)}`,
+        body: done ? 'Timer finished' : `Rep ${currentRep}/${totalReps}`,
+        endsAtWallMs: Date.now() + Math.max(0, remainingMs),
+        done,
+      });
+    }
+
     function setPhase(nextPhase, durationMs) {
       phase = nextPhase;
       phaseDurationMs = durationMs;
@@ -272,6 +285,7 @@
       isPaused = false;
       completeBeep();
       render();
+      notify(true);
     }
 
     function advancePhase() {
@@ -303,6 +317,7 @@
       lastSecond = Math.ceil(remainingMs / 1000);
       phaseBeep();
       render();
+      notify();
     }
 
     function tick() {
@@ -321,6 +336,7 @@
       lastSecond = second;
       timeDisplay.textContent = formatTime(remainingMs);
       renderClock();
+      notify();
     }
 
     function startTimer() {
@@ -336,7 +352,9 @@
       endsAt = performance.now() + remainingMs;
       if (mode === 'interval') countdownBeep();
       requestWakeLock();
+      TimerNotify.enable();
       render();
+      notify();
       timerId = setInterval(tick, 50);
     }
 
@@ -359,6 +377,7 @@
         timerId = undefined;
         isPaused = true;
         releaseWakeLock();
+        TimerNotify.close('interval-timer');
       }
       render();
     });
@@ -372,6 +391,7 @@
       isPaused = false;
       releaseWakeLock();
       exitFullscreen();
+      TimerNotify.close('interval-timer');
       render();
     });
     function updatePreview() {
