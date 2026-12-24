@@ -188,6 +188,33 @@
   .source-details { display:none; }
   @media (max-width:1250px) { .main { grid-template-columns:1fr 1fr; } .main > .mission-panel { grid-column:1 / -1; } .panel { min-height:unset; } }
   @media (max-width:760px) { .hero, .main { grid-template-columns:1fr; } .main > .mission-panel { grid-column:auto; } }
+
+  /* Layout tweaks: fullscreen button, wider schedule, prep in the middle, fit 1080p */
+  .clock-panel:after { display:none; }
+  .fs-btn { position:absolute; top:12px; right:14px; width:40px; height:40px; border:1px solid rgba(217,183,108,.5); border-radius:6px; background:rgba(217,183,108,.1); color:var(--gold2); font-size:22px; line-height:1; cursor:pointer; }
+  .fs-btn:hover { background:rgba(217,183,108,.25); }
+  .prep-panel { order:2; }
+  .side-panel { order:3; }
+  .main { grid-template-columns:1.5fr 1fr 1fr; }
+  .order { grid-template-columns:128px 1fr; }
+  .order-time { font-size:17px; }
+  html, body { height:100%; overflow:hidden; }
+  .shell { height:100vh; display:flex; flex-direction:column; padding:14px 0; }
+  .hero { margin-bottom:12px; flex:none; }
+  .clock-panel { min-height:0; padding:12px 24px 12px; }
+  .clock { font-size:clamp(44px,7vh,76px); margin:4px 0; }
+  h1 { font-size:clamp(40px,7vh,76px); }
+  .current-stage { margin-top:6px; padding-top:6px; }
+  .main { flex:1; min-height:0; }
+  .panel { min-height:0; height:100%; display:flex; flex-direction:column; overflow:hidden; }
+  .orders, .side-list, .prep-list { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+  .order { min-height:0; padding-top:4px; padding-bottom:4px; }
+  .order-desc, .side-detail { font-size:clamp(10px,1.6vh,17px); }
+  .order-title, .side-name { font-size:clamp(11px,1.75vh,18px); }
+  .prep-list li { padding:6px 0; font-size:clamp(11px,1.75vh,18px); }
+  .side-row { padding:5px 0; }
+  .finish-banner { padding:8px 14px; }
+  @media (max-width:1250px), (max-height:700px) { html, body { overflow:auto; height:auto; } .shell { height:auto; } .panel { height:auto; } }
 </style>
 </head>
 <body>
@@ -198,6 +225,7 @@
       <p class="subtitle">T = 16:30</p>
     </div>
     <div class="clock-panel">
+      <button type="button" class="fs-btn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
       <div class="clock-label">Current time · London</div>
       <div class="clock" id="clock">--:--:--</div>
       <div class="current-stage">
@@ -263,7 +291,7 @@
         
       </section>
 
-      <section class="panel">
+      <section class="panel prep-panel">
         <div class="panel-head"><h2>Prep</h2><div class="code">Prep &amp; chill</div></div>
         <ul class="prep-list">
           <li><span class="prep-time">Morning</span><span><strong>Vegetables:</strong> peel and cut carrots and parsnips; trim green beans; measure peas. Cover and refrigerate.</span></li>
@@ -277,10 +305,6 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div><span class="holly">✦ ❧ ✦</span> Operation Turkey</div>
-    <div>Dinner at 16:30 · All sides ready at 16:15 · Merry Christmas</div>
-  </footer>
   <details class="source-details">
     <summary>Open field manual · cooking guidance and source notes</summary>
     <ul>
@@ -385,6 +409,12 @@
       el.style.paddingLeft = (now.getTime() >= start && now.getTime() < end) ? '8px' : '0';
     });
   }
+  const fsBtn = document.getElementById('fsBtn');
+  fsBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  });
+  if (!document.documentElement.requestFullscreen) fsBtn.style.display = 'none';
   update();
   setInterval(update, 1000);
 })();
