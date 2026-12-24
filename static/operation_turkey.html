@@ -231,7 +231,7 @@
       <div class="clock" id="clock">--:--:--</div>
       <div class="current-stage">
         <div class="stage-label">Current Stage</div>
-        <div class="stage-value" id="currentStage">Relax (today)</div>
+        <div class="stage-value" id="currentStage">Relax</div>
       </div>
       <div class="clock-bottom">
         <div class="date-line" id="dateLine">Friday · 25 December 2026</div>
@@ -390,9 +390,9 @@
     const op = currentOperation(now);
     const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit' }).format(now);
     const stageEl = document.getElementById('currentStage');
-    if (dayKey < targetDay) stageEl.textContent = 'Relax (today)';
+    if (dayKey < targetDay) stageEl.textContent = 'Relax';
     else if (dayKey > targetDay) stageEl.textContent = 'Christmas dinner complete';
-    else if (now < parse('06:00')) stageEl.textContent = 'Prep (this morning)';
+    else if (now < parse('08:00')) stageEl.textContent = 'Prep';
     else stageEl.textContent = op.state;
     stateEl.textContent = op.state;
     orderEls.forEach((el, i) => {
