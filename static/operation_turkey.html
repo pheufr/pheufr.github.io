@@ -149,29 +149,61 @@
     .briefing { padding-top:10px; padding-bottom:10px; }
     .safety { margin-top:9px; padding:9px 13px; }
   }
+
+  /* Simplified three-panel Christmas wall display */
+  .topline { display:none; }
+  .hero { grid-template-columns: .9fr 1.1fr; align-items:center; margin:0 0 18px; }
+  .titleblock { padding:8px 8px 8px 4px; }
+  .eyebrow, .mission-tags { display:none; }
+  h1 { font-size:clamp(58px,6vw,100px); }
+  .subtitle { margin-top:12px; font-size:clamp(20px,2vw,30px); color:var(--gold2); letter-spacing:.12em; }
+  .main { grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .mission-panel, .right-stack { min-height:0; }
+  .right-stack { display:contents; }
+  .side-panel { min-height:0; }
+  .panel { min-height:650px; }
+  .panel-head h2 { font-size:16px; }
+  .orders { padding:10px 14px; }
+  .order { grid-template-columns:86px 1fr; gap:9px; padding:10px 6px; min-height:72px; }
+  .order .status { display:none; }
+  .order-time { font-size:18px; }
+  .order-title { font-size:13px; }
+  .order-desc { font-size:11px; }
+  .side-list { padding:8px 14px 12px; }
+  .side-row { grid-template-columns:55px 1fr; gap:8px; padding:10px 0; }
+  .side-row .duration { grid-column:2; justify-self:start; margin-top:2px; }
+  .side-time { font-size:16px; }
+  .side-name { font-size:12px; }
+  .side-detail { font-size:11px; }
+  .finish-banner { padding:12px 14px; }
+  .prep-list { list-style:none; margin:0; padding:8px 18px 16px; }
+  .prep-list li { display:grid; grid-template-columns:76px 1fr; gap:10px; padding:13px 0; border-bottom:1px solid rgba(27,45,38,.12); color:#435348; font-size:13px; line-height:1.4; }
+  .prep-list li:last-child { border-bottom:0; }
+  .prep-time { color:#9a3b31; font-weight:900; font-size:15px; font-variant-numeric:tabular-nums; }
+  .prep-list strong { color:#20382d; }
+  .current-stage { margin-top:12px; border-top:1px solid rgba(217,183,108,.35); padding-top:10px; }
+  .current-stage .stage-label { color:var(--gold2); text-transform:uppercase; letter-spacing:.22em; font-size:11px; font-weight:900; }
+  .current-stage .stage-value { color:#fffaf0; font-size:clamp(20px,2vw,29px); font-weight:900; margin-top:5px; }
+  .footer { margin-top:14px; }
+  .source-details { display:none; }
+  @media (max-width:1250px) { .main { grid-template-columns:1fr 1fr; } .main > .mission-panel { grid-column:1 / -1; } .panel { min-height:unset; } }
+  @media (max-width:760px) { .hero, .main { grid-template-columns:1fr; } .main > .mission-panel { grid-column:auto; } }
 </style>
 </head>
 <body>
 <div class="shell">
-  <div class="topline">
-    <div class="left"><div class="seal">OT</div><div>North Pole Command · Field Operations · Christmas 2026</div></div>
-    <div class="stamp">Confidential · Festive Operations</div>
-  </div>
-
   <section class="hero">
     <div class="titleblock">
-      <div class="eyebrow">Christmas Day · Main Effort · 25 December 2026</div>
       <h1>OPERATION <span>TURKEY</span></h1>
-      <p class="subtitle">One bird. One AGA. One perfectly synchronised dinner.</p>
-      <div class="mission-tags">
-        <div class="tag"><strong>Asset:</strong> Copas turkey · 5.8kg</div>
-        <div class="tag"><strong>Cooker:</strong> AGA · roasting + simmering</div>
-        <div class="tag"><strong>H-hour:</strong> 16:30</div>
-      </div>
+      <p class="subtitle">T = 16:30</p>
     </div>
     <div class="clock-panel">
-      <div class="clock-label">Live situation clock · London time</div>
+      <div class="clock-label">Current time · London</div>
       <div class="clock" id="clock">--:--:--</div>
+      <div class="current-stage">
+        <div class="stage-label">Current Stage</div>
+        <div class="stage-value" id="currentStage">Relax (today)</div>
+      </div>
       <div class="clock-bottom">
         <div class="date-line" id="dateLine">Friday · 25 December 2026</div>
         <div class="countdown">
@@ -185,71 +217,69 @@
   <main class="main">
     <section class="panel mission-panel">
       <div class="panel-head">
-        <h2>01 / Primary mission · Turkey movement orders</h2>
-        <div class="current-pill"><span class="pulse"></span><span id="operationState">Awaiting deployment</span></div>
+        <h2>Schedule</h2>
+        <div class="current-pill"><span class="pulse"></span><span id="operationState">Waiting to start</span></div>
       </div>
       <ol class="orders" id="orders">
         <li class="order" data-start="06:00" data-end="08:00">
-          <div class="order-time">06:00</div><div><div class="order-title">Bring turkey to temperature</div><div class="order-desc">Remove from fridge two hours before cooking, unwrap, remove giblets, pat dry and season. Do not extend the room-temperature period.</div></div><div class="status">Stand by</div>
+          <div class="order-time">06:00</div><div><div class="order-title">Prepare the turkey</div><div class="order-desc">Remove from fridge two hours before cooking, unwrap, remove giblets, pat dry and season. Do not extend the room-temperature period.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="08:00" data-end="09:00">
-          <div class="order-time">08:00–09:00</div><div><div class="order-title">Initial assault · Roasting oven</div><div class="order-desc">Turkey in the roasting oven for one hour. Roast on the oven floor as per the AGA slow method; tent loosely with foil once browned.</div></div><div class="status">Stand by</div>
+          <div class="order-time">08:00–09:00</div><div><div class="order-title">Roasting oven · first stage</div><div class="order-desc">Turkey in the roasting oven for one hour. Roast on the oven floor as per the AGA slow method; tent loosely with foil once browned.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="09:00" data-end="12:00">
-          <div class="order-time">09:00–12:00</div><div><div class="order-title">Sustain · Simmering oven</div><div class="order-desc">Transfer to the bottom simmering oven for the slow-cook phase. Do not open the oven during the pub visit.</div></div><div class="status">Stand by</div>
+          <div class="order-time">09:00–12:00</div><div><div class="order-title">Simmering oven · slow cook</div><div class="order-desc">Transfer to the bottom simmering oven for the slow-cook phase. Do not open the oven during the pub visit.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="12:00" data-end="14:30">
-          <div class="order-time">12:00–14:30</div><div><div class="order-title">Leave for the pub · Hold position</div><div class="order-desc">Turkey remains in the bottom simmering oven. This completes 5½ hours in the simmering oven at 14:30.</div></div><div class="status">Stand by</div>
+          <div class="order-time">12:00–14:30</div><div><div class="order-title">Pub visit · turkey stays in oven</div><div class="order-desc">Turkey remains in the bottom simmering oven. This completes 5½ hours in the simmering oven at 14:30.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="14:30" data-end="15:00">
-          <div class="order-time">14:30</div><div><div class="order-title">Return · Temperature inspection</div><div class="order-desc">Probe the thickest part of the thigh, away from the bone. If safe, transfer to a clean warm tray, double-wrap in foil and insulate with clean towels. If not, return to the simmering oven and recheck every 15 minutes.</div></div><div class="status">Stand by</div>
+          <div class="order-time">14:30</div><div><div class="order-title">Return · check temperature</div><div class="order-desc">Probe the thickest part of the thigh, away from the bone. If safe, transfer to a clean warm tray, double-wrap in foil and insulate with clean towels. If not, return to the simmering oven and recheck every 15 minutes.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="15:00" data-end="16:15">
-          <div class="order-time">15:00–16:15</div><div><div class="order-title">Synchronised side-dish operation</div><div class="order-desc">Stagger the starts, not the finish. Potatoes, carrots, parsnips and pigs in blankets all come out at 16:15; beans and peas are drained at the same time.</div></div><div class="status">Stand by</div>
+          <div class="order-time">15:00–16:15</div><div><div class="order-title">Side dishes · coordinated finish</div><div class="order-desc">Stagger the starts, not the finish. Potatoes, carrots, parsnips, pigs in blankets and Yorkshire puddings all come out at 16:15; beans and peas are drained at the same time.</div></div><div class="status">Stand by</div>
         </li>
         <li class="order" data-start="16:15" data-end="16:30">
-          <div class="order-time">16:15–16:30</div><div><div class="order-title">Carve · Plate · Serve</div><div class="order-desc">All sides off together at 16:15. Carve the rested turkey, finish the gravy and get dinner to the table for 16:30.</div></div><div class="status">Stand by</div>
+          <div class="order-time">16:15–16:30</div><div><div class="order-title">Carve and serve</div><div class="order-desc">All sides off together at 16:15. Carve the rested turkey, finish the gravy and get dinner to the table for 16:30.</div></div><div class="status">Stand by</div>
         </li>
       </ol>
     </section>
 
     <div class="right-stack">
       <section class="panel side-panel">
-        <div class="panel-head"><h2>02 / Fire support · Side-dish synchronisation</h2><div class="code">All clear · 16:15</div></div>
+        <div class="panel-head"><h2>Sides</h2><div class="code">Ready together · 16:15</div></div>
         <div class="finish-banner">
-          <div><div class="small">Common finish time · no staggered removals</div><div style="font-size:12px;color:#48584e;margin-top:4px;">Every hot side completes at the same handover.</div></div>
+          <div><div class="small">Common finish time · all sides together</div><div style="font-size:12px;color:#48584e;margin-top:4px;">Every hot side completes at the same handover.</div></div>
           <div class="finish-time">16:15</div>
         </div>
         <div class="side-list">
-          <div class="side-row" data-start="15:00" data-end="16:15"><div class="side-time">15:00</div><div><div class="side-name">Roast potatoes</div><div class="side-detail">75 min · hot fat, on the roasting-oven floor grid; turn around halfway.</div></div><div class="duration">75 MIN</div></div>
-          <div class="side-row" data-start="15:35" data-end="16:15"><div class="side-time">15:35</div><div><div class="side-name">Roast carrots + parsnips</div><div class="side-detail">40 min · even-sized pieces, oiled and seasoned; use a higher runner than the potatoes.</div></div><div class="duration">40 MIN</div></div>
-          <div class="side-row" data-start="15:45" data-end="16:15"><div class="side-time">15:45</div><div><div class="side-name">Pigs in blankets</div><div class="side-detail">30 min planning allowance; check the pack and ensure sausages are cooked through.</div></div><div class="duration">30 MIN</div></div>
-          <div class="side-row" data-start="16:10" data-end="16:15"><div class="side-time">16:10</div><div><div class="side-name">Green beans</div><div class="side-detail">5 min in rapidly boiling water; drain at 16:15.</div></div><div class="duration">5 MIN</div></div>
-          <div class="side-row" data-start="16:12" data-end="16:15"><div class="side-time">16:12</div><div><div class="side-name">Peas</div><div class="side-detail">Add to boiling water for the final 3 min; drain with the beans at 16:15.</div></div><div class="duration">3 MIN</div></div>
+          <div class="side-row" data-start="15:00" data-end="16:15"><div class="side-time">15:00</div><div><div class="side-name">Roast potatoes · Electric oven</div><div class="side-detail">75 min · hot fat; turn around halfway.</div></div><div class="duration">75 MIN</div></div>
+          <div class="side-row" data-start="15:35" data-end="16:15"><div class="side-time">15:35</div><div><div class="side-name">Roast carrots + parsnips · AGA</div><div class="side-detail">40 min · even-sized pieces, oiled and seasoned; use a higher runner.</div></div><div class="duration">40 MIN</div></div>
+          <div class="side-row" data-start="15:45" data-end="16:15"><div class="side-time">15:45</div><div><div class="side-name">Pigs in blankets · AGA</div><div class="side-detail">30 min planning allowance; check the pack and ensure sausages are cooked through.</div></div><div class="duration">30 MIN</div></div>
+          <div class="side-row" data-start="15:50" data-end="16:15"><div class="side-time">15:50</div><div><div class="side-name">Yorkshire puddings · Electric oven</div><div class="side-detail">25 min planning allowance; preheat the fat and avoid opening the oven door while they rise.</div></div><div class="duration">25 MIN</div></div>
+          <div class="side-row" data-start="16:10" data-end="16:15"><div class="side-time">16:10</div><div><div class="side-name">Green beans · AGA hob</div><div class="side-detail">5 min in rapidly boiling water; drain at 16:15.</div></div><div class="duration">5 MIN</div></div>
+          <div class="side-row" data-start="16:12" data-end="16:15"><div class="side-time">16:12</div><div><div class="side-name">Peas · AGA hob</div><div class="side-detail">Add to boiling water for the final 3 min; drain with the beans at 16:15.</div></div><div class="duration">3 MIN</div></div>
         </div>
-        <div class="sync-note"><strong>Deployment note:</strong> AGA ovens are zoned by heat. Keep the long-cooking potatoes on the floor grid, use higher runners for the shorter cooks, and shield anything browning too quickly with a cold plain shelf. Avoid crowding trays.</div>
+        
       </section>
 
       <section class="panel">
-        <div class="panel-head"><h2>03 / Pre-deployment · Before the pub</h2><div class="code">Prep &amp; chill</div></div>
-        <div class="briefing">
-          <div class="briefing-grid">
-            <div><h3>11:00–11:45 · Kitchen prep</h3><p>Peel and cut all vegetables. Parboil potatoes for <strong>8–10 min</strong>, drain, roughen and steam-dry; cool promptly and refrigerate. Prepare carrots, parsnips and pigs in blankets; keep chilled.</p></div>
-            <div><h3>14:30–15:00 · Return to base</h3><p>Check turkey first. Make gravy from the roasting juices, take prepared sides from the fridge, heat the potato fat and set out the roasting trays.</p></div>
-          </div>
-        </div>
+        <div class="panel-head"><h2>Prep</h2><div class="code">Prep &amp; chill</div></div>
+        <ul class="prep-list">
+          <li><span class="prep-time">Morning</span><span><strong>Vegetables:</strong> peel and cut carrots and parsnips; trim green beans; measure peas. Cover and refrigerate.</span></li>
+          <li><span class="prep-time">Morning</span><span><strong>Potatoes:</strong> peel and cut evenly, parboil for 8–10 minutes, drain, rough up and steam-dry. Cool promptly and refrigerate.</span></li>
+          <li><span class="prep-time">Morning</span><span><strong>Yorkshire batter:</strong> make the batter, cover and refrigerate. Take out shortly before cooking and whisk briefly.</span></li>
+          <li><span class="prep-time">Morning</span><span><strong>Pigs in blankets:</strong> wrap sausages in bacon, arrange on a tray, cover and refrigerate.</span></li>
+          <li><span class="prep-time">Before pub</span><span><strong>Set up:</strong> label trays, prepare seasonings and serving dishes, and check the electric oven is ready for the potatoes and Yorkshires.</span></li>
+          <li><span class="prep-time">14:30</span><span><strong>On return:</strong> check turkey temperature first, then make gravy and bring prepared sides out as needed.</span></li>
+        </ul>
       </section>
     </div>
   </main>
 
-  <section class="safety">
-    <div class="icon">!</div>
-    <div><div class="safety-title">Non-negotiable · Food safety order</div><p>Turkey is ready only when the thickest part of the thigh reaches <strong>75°C for 30 seconds</strong> (or a recognised equivalent such as 70°C for 2 minutes). If it is below target at 14:30, return it to the oven and recheck; delay service if necessary. Rest for at least 30 minutes, insulated as the AGA guide describes. Keep it at or above 63°C while hot-holding; if it falls below 63°C, serve within two hours. Do not serve on the clock alone.</p></div>
-  </section>
-
   <footer class="footer">
-    <div><span class="holly">✦ ❧ ✦</span> Operation Turkey · North Pole Command · Christmas Day 2026</div>
-    <div>H-hour 16:30 · All sides ready 16:15 · Keep calm and baste on</div>
+    <div><span class="holly">✦ ❧ ✦</span> Operation Turkey</div>
+    <div>Dinner at 16:30 · All sides ready at 16:15 · Merry Christmas</div>
   </footer>
   <details class="source-details">
     <summary>Open field manual · cooking guidance and source notes</summary>
@@ -295,24 +325,25 @@
   function currentOperation(now) {
     const mins = now.getTime();
     const t = (s) => parse(s).getTime();
-    if (mins < t('06:00')) return { state:'Stand by', active:-1, label:'Mission not yet deployed', next:'06:00 · bring turkey out of the fridge' };
-    if (mins < t('08:00')) return { state:'Deployment', active:0, label:'Bring turkey to temperature', next:'08:00 · roasting oven' };
-    if (mins < t('09:00')) return { state:'Active operation', active:1, label:'Initial roast · roasting oven', next:'09:00 · transfer to simmering oven' };
-    if (mins < t('12:00')) return { state:'Active operation', active:2, label:'Slow cook · simmering oven', next:'12:00 · depart for pub' };
-    if (mins < t('14:30')) return { state:'Away · holding position', active:3, label:'Pub visit · turkey in bottom oven', next:'14:30 · return and probe turkey' };
-    if (mins < t('15:00')) return { state:'Inspection & rest', active:4, label:'Probe turkey · confirm safe temperature', next:'15:00 · potatoes into roasting oven' };
+    if (mins < t('06:00')) return { state:'Prep', active:-1, label:'Get ready for the turkey', next:'06:00 · take turkey from the fridge' };
+    if (mins < t('08:00')) return { state:'Turkey preparation', active:0, label:'Prepare the turkey', next:'08:00 · roasting oven' };
+    if (mins < t('09:00')) return { state:'Turkey roasting', active:1, label:'Turkey in roasting oven', next:'09:00 · transfer to simmering oven' };
+    if (mins < t('12:00')) return { state:'Turkey simmering', active:2, label:'Turkey in simmering oven', next:'12:00 · pub visit' };
+    if (mins < t('14:30')) return { state:'At the pub · turkey simmering', active:3, label:'Turkey remains in the bottom oven', next:'14:30 · return and probe turkey' };
+    if (mins < t('15:00')) return { state:'Turkey resting', active:4, label:'Probe turkey · confirm safe temperature', next:'15:00 · potatoes into electric oven' };
     if (mins < t('16:15')) {
       let idx = 5;
-      let detail = 'Synchronised side-dish operation';
+      let detail = 'Side dishes · coordinated finish';
       if (mins < t('15:35')) detail = 'Potatoes roasting · first wave';
       else if (mins < t('15:45')) detail = 'Carrots and parsnips deployed';
-      else if (mins < t('16:10')) detail = 'Pigs in blankets deployed';
+      else if (mins < t('15:50')) detail = 'Pigs in blankets cooking';
+      else if (mins < t('16:10')) detail = 'Yorkshire puddings rising · keep oven door shut';
       else if (mins < t('16:12')) detail = 'Green beans in the boiling water';
-      else detail = 'Peas added · all sides to finish at 16:15';
-      return { state:'Active operation', active:idx, label:detail, next:'16:15 · all sides out together' };
+      else detail = 'Peas added · all sides finish at 16:15';
+      return { state:'Sides cooking', active:idx, label:detail, next:'16:15 · all sides ready together' };
     }
-    if (mins < t('16:30')) return { state:'Final assembly', active:6, label:'Carve · plate · serve', next:'16:30 · dinner is served' };
-    return { state:'Mission complete', active:6, label:'Dinner served · excellent work, team', next:'Stand down · Merry Christmas' };
+    if (mins < t('16:30')) return { state:'Carving and serving', active:6, label:'Carve · plate · serve', next:'16:30 · dinner is served' };
+    return { state:'Dinner time', active:6, label:'Dinner served · excellent work, team', next:'Enjoy your Christmas dinner' };
   }
 
   function update() {
@@ -322,14 +353,20 @@
     const countdownTarget = now < deploy ? deploy : dinner;
     const remaining = countdownTarget.getTime() - now.getTime();
     if (remaining > 0) {
-      countdownLabel.textContent = now < deploy ? 'Countdown to deployment' : 'Countdown to dinner';
+      countdownLabel.textContent = now < deploy ? 'Countdown to cooking' : 'Countdown to dinner';
       countdownEl.textContent = `T− ${durationText(remaining)}`;
     } else {
-      countdownLabel.textContent = 'Dinner H-hour';
+      countdownLabel.textContent = 'Dinner time';
       countdownEl.textContent = 'H-HOUR PASSED';
     }
 
     const op = currentOperation(now);
+    const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit' }).format(now);
+    const stageEl = document.getElementById('currentStage');
+    if (dayKey < targetDay) stageEl.textContent = 'Relax (today)';
+    else if (dayKey > targetDay) stageEl.textContent = 'Christmas dinner complete';
+    else if (now < parse('06:00')) stageEl.textContent = 'Prep (this morning)';
+    else stageEl.textContent = op.state;
     stateEl.textContent = op.state;
     orderEls.forEach((el, i) => {
       const status = el.querySelector('.status');
